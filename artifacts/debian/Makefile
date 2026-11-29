@@ -1,4 +1,7 @@
-RELEASE_VERSION=$(shell echo ${CURRENT_TAG}|sed -r s/v//)
+# The version being built, not the previous one: the .deb takes its version from
+# the top entry of artifacts/debian/changelog, which `changelog-deb` writes with
+# $(TAG). Only used by the echo below.
+RELEASE_VERSION=$(patsubst v%,%,$(TAG))
 
 # Build deb
 #build-deb: build-phar

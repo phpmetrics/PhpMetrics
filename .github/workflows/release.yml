@@ -69,7 +69,7 @@ jobs:
                 run: make tag TAG="$VERSION"
 
             -   name: Build artifacts
-                run: make build
+                run: make build TAG="$VERSION"
 
             # Same steps as the `new_git_version` target of the Makefile, inlined
             # because its commit message relies on the `semver` binary, which
