@@ -70,17 +70,20 @@ class SupportedVersionTest extends TestCase
             $cases['php8.4.propertyhook'] = ['php8.4.propertyhook', 'Foo', ['nbMethods' => 0, 'number_operands_unique' => 2]];
         }
         if (class_exists('PhpParser\Node\Expr\BinaryOp\Pipe')) {
-            // The pipe is a binary operator, so it is counted as a Halstead
-            // operator, and it is not a decision point, so it leaves the CCN alone.
-            $cases['php8.5.pipe'] = ['php8.5.pipe', 'Foo', [
+            // The pipe is syntax for a function call, so Foo (piped) and Baz
+            // (nested calls) must come out identical, down to the volume.
+            $pipeExpectation = [
                 'nbMethods' => 1,
                 'ccn' => 1,
                 'ccnMethodMax' => 1,
-                'number_operators' => 3,
-                'number_operators_unique' => 2,
-                'number_operands' => 4,
-                'number_operands_unique' => 2,
-            ]];
+                'number_operators' => 1,
+                'number_operators_unique' => 1,
+                'number_operands' => 2,
+                'number_operands_unique' => 1,
+                'volume' => 3.0,
+            ];
+            $cases['php8.5.pipe (piped)'] = ['php8.5.pipe', 'Foo', $pipeExpectation];
+            $cases['php8.5.pipe (nested calls)'] = ['php8.5.pipe', 'Baz', $pipeExpectation];
             $cases['php8.5.syntax'] = ['php8.5.syntax', 'Foo', [
                 'nbMethods' => 3,
                 'number_operands' => 10,
@@ -88,15 +91,15 @@ class SupportedVersionTest extends TestCase
             ]];
         }
         if (class_exists('PhpParser\Node\ArgPlaceholder')) {
-            // Each placeholder is an operand: "?", "..." and the named "subject: ?"
-            // are three distinct ones here.
+            // "?" and the named "subject: ?" are two distinct operands here. The
+            // "..." of "str_replace(' ', ...)" is not one.
             $cases['php8.6.partialapply'] = ['php8.6.partialapply', 'Foo', [
                 'nbMethods' => 3,
                 'ccn' => 1,
                 'number_operators' => 4,
                 'number_operators_unique' => 2,
-                'number_operands' => 12,
-                'number_operands_unique' => 7,
+                'number_operands' => 11,
+                'number_operands_unique' => 6,
             ]];
             $cases['php8.6.syntax'] = ['php8.6.syntax', 'Foo', [
                 'nbMethods' => 0,
