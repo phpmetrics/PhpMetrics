@@ -20,6 +20,10 @@ curl -fsSL -o phpmetrics.phar https://github.com/phpmetrics/PhpMetrics/releases/
 chmod +x phpmetrics.phar && mv phpmetrics.phar /usr/local/bin/phpmetrics
 ```
 
+The phar bundles its own copy of `nikic/php-parser` and runs on PHP 7.4 and
+later. On an older PHP, install through Composer: the package itself still
+supports PHP 5.6.
+
 ## Apt (Debian, Ubuntu...)
 
 ```bash

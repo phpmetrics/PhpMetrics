@@ -6,15 +6,14 @@ build-phar: test
 	@cp * -R /tmp/phpmetrics-build
 	@rm -Rf /tmp/phpmetrics-build/vendor /tmp/phpmetrics-build/composer.lock /tmp/phpmetrics-build/tooling /tmp/phpmetrics-build/releases /tmp/phpmetrics-build/downloads /tmp/phpmetrics-build/build
 
-	@echo Releasing phar
-	@sed -i "s/<VERSION>/$CURRENT_TAG/g" /tmp/phpmetrics-build/artifacts/phar/build.php
-
 	@echo Installing dependencies
-	@# Pin the platform so the phar keeps supporting PHP 7.0+ (php-parser v4),
-	@# whatever the PHP version of the machine building it. Dev dependencies
-	@# are dropped: even with --no-dev, composer must be able to resolve them,
-	@# and modern phpunit cannot resolve against platform 7.0.
-	@cd /tmp/phpmetrics-build && composer config platform.php 7.0.8
+	@# Pin the platform so the phar always bundles the same php-parser, whatever
+	@# the PHP version of the machine building it. 7.4 is the lowest version
+	@# nikic/php-parser v5 supports: the phar gets the same major as a composer
+	@# install (so the same metrics, see #551) over the widest PHP range it
+	@# allows. Dev dependencies are dropped: even with --no-dev, composer must
+	@# be able to resolve them, and modern phpunit cannot resolve against 7.4.
+	@cd /tmp/phpmetrics-build && composer config platform.php 7.4.0
 	@cd /tmp/phpmetrics-build && composer remove --dev --no-update --no-interaction phpunit/phpunit
 	@cd /tmp/phpmetrics-build && composer install --no-dev --optimize-autoloader --prefer-dist
 

@@ -43,3 +43,29 @@ jobs:
 
             - name: Run tests (${{ matrix.php-version }})
               run: make test
+
+    # Builds the phar on every change. Without this job the only thing that ever
+    # builds it is the release workflow, so a broken artifacts/phar/Makefile (the
+    # pinned composer platform, hence which php-parser gets bundled) would only
+    # show up while cutting a release.
+    phar:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: 8.3
+
+            - name: Install Composer dependencies
+              run: composer install --no-interaction --prefer-dist --no-progress
+
+            # Overwrites releases/phpmetrics.phar in the workspace, which is
+            # what the tests below run against. Nothing is committed here.
+            - name: Build the phar
+              run: make build-phar
+
+            - name: Run the phar
+              run: ./vendor/bin/phpunit -c phpunit.xml.dist --group binary --filter PharTest

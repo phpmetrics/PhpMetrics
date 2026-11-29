@@ -21,6 +21,23 @@ class PharTest extends \PHPUnit\Framework\TestCase
         $this->phar = __DIR__ . '/../../releases/phpmetrics.phar';
     }
 
+    /**
+     * The phar is built against a pinned composer platform (see
+     * artifacts/phar/Makefile), so the bundled parser does not depend on the
+     * PHP version of the build machine. It must be the same major as a composer
+     * install, otherwise the phar reports different metrics (#551).
+     */
+    public function testPharBundlesPhpParser5(): void
+    {
+        $manifest = 'phar://' . realpath($this->phar) . '/vendor/composer/installed.php';
+        $this->assertFileExists($manifest);
+
+        $installed = include $manifest;
+
+        $this->assertArrayHasKey('nikic/php-parser', $installed['versions']);
+        $this->assertStringStartsWith('5.', $installed['versions']['nikic/php-parser']['version']);
+    }
+
     public function testICanRunPhar(): void
     {
         $command = sprintf('%s --version', $this->phar);

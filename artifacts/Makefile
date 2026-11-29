@@ -1,7 +1,15 @@
-# Latest tag by version, not by reachability from HEAD: since release commits are
-# no longer merged into master, git describe wouldn't find them as ancestors
-# (git tag alone sorts alphabetically: v3.0.0rc7 > v2.10.0)
-CURRENT_TAG=$(shell git tag --sort=-v:refname | head -1)
+# Previous release of the line being released, by version, not by reachability
+# from HEAD: since release commits are no longer merged into master, git describe
+# wouldn't find them as ancestors (git tag alone sorts alphabetically:
+# v3.0.0rc7 > v2.10.0).
+#
+# The line has to be restricted to the major of $(TAG), otherwise the 3.x
+# pre-release tags win over the whole 2.x line and `changelog-deb` would list
+# the commits since a tag that is not even on master. "v2.11.1" gives the glob
+# "v2.*", hence v2.11.0; without TAG the glob is "v*", i.e. the newest tag of
+# the repository.
+TAG_LINE=$(addsuffix .,$(firstword $(subst ., ,$(patsubst v%,%,$(TAG)))))
+CURRENT_TAG=$(shell git tag --list 'v$(TAG_LINE)*' --sort=-v:refname | head -1)
 BUILD_DIR=releases
 
 include artifacts/phar/Makefile
