@@ -45,8 +45,8 @@ jobs:
                     fi
 
             # The PHP version here does not drive the phar compatibility:
-            # artifacts/phar/Makefile pins composer platform.php to 7.0,
-            # so the phar keeps supporting PHP 7.0+ whatever runs the build.
+            # artifacts/phar/Makefile pins composer platform.php to 7.4,
+            # so the phar keeps supporting PHP 7.4+ whatever runs the build.
             # Tests require PHP >= 7.1 (": void" hints), hence a modern PHP.
             -   name: Set up PHP
                 uses: shivammathur/setup-php@v2
