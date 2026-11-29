@@ -106,12 +106,10 @@ class Consolidated
         $sum->nbInterfaces = $nbInterfaces;
         $sum->nbPackages = count($packages);
 
-        foreach ($avg as &$a) {
-            if (count($a) > 0) {
-                $a = round(array_sum((array) $a) / count($a), 2);
-            } else {
-                $a = 0;
-            }
+        // no by-reference foreach here: PHP 7.0 does not separate the properties of an object
+        // cast from a literal array, so writing through a reference would alter the literal itself
+        foreach (get_object_vars($avg) as $k => $a) {
+            $avg->$k = count($a) > 0 ? round(array_sum($a) / count($a), 2) : 0;
         }
 
         $avg->distance = 0;
