@@ -51,6 +51,26 @@ class ParserTest extends \PHPUnit\Framework\TestCase
             [
                 ['--exclude=""', 'myFolder'],
                 ['exclude' => "", 'files' => ['myFolder']]
+            ],
+            [
+                ['src,lib'],
+                ['files' => ['src', 'lib']]
+            ],
+            [
+                ['src', 'lib'],
+                ['files' => ['src', 'lib']]
+            ],
+            [
+                ['--report-html=./build', 'src', 'lib,app'],
+                ['report-html' => './build', 'files' => ['src', 'lib', 'app']]
+            ],
+            [
+                ['src lib'],
+                ['files' => ['src lib']]
+            ],
+            [
+                ['src,'],
+                ['files' => ['src']]
             ]
         ];
     }

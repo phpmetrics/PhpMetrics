@@ -45,10 +45,21 @@ class Parser
             }
         }
 
-        // last argument
-        $files = array_pop($argv);
-        if ($files && !preg_match('!^\-\-!', $files)) {
-            $config->set('files', explode(',', $files));
+        // Remaining arguments are the directories to parse. They can be given
+        // comma separated ("src,lib"), space separated ("src lib"), or both.
+        // Only the last one used to be read, so the others were silently dropped
+        // and the report covered a part of the code without saying so.
+        $files = [];
+        foreach ($argv as $arg) {
+            if (preg_match('!^\-\-!', $arg)) {
+                continue;
+            }
+            $files = array_merge($files, explode(',', $arg));
+        }
+        $files = array_values(array_filter($files, 'strlen'));
+
+        if (!empty($files)) {
+            $config->set('files', $files);
         }
 
         return $config;

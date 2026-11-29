@@ -114,7 +114,7 @@ Usage:
 
 Required:
 
-    <directories>                     List of directories to parse, separated by a comma (,)
+    <directories>                     List of directories to parse, separated by a comma (,) or by a space
 
 Optional:
 
