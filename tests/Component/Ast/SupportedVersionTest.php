@@ -65,6 +65,17 @@ class SupportedVersionTest extends TestCase
             $cases['php8.4.propertyhook'] = ['php8.4.propertyhook', 'Foo', ['nbMethods' => 0, 'number_operands_unique' => 2]];
         }
 
+        // Parsing 8.5 and 8.6 syntax does not require running on 8.5 or 8.6:
+        // nikic/php-parser emulates the newer tokens on older runtimes. Only the
+        // installed parser version matters, so probe the nodes it introduced
+        // rather than PHP_VERSION.
+        if (class_exists('PhpParser\Node\Expr\BinaryOp\Pipe')) {
+            $cases['php8.5.pipe'] = ['php8.5.pipe', 'Foo', ['nbMethods' => 1, 'number_operands_unique' => 1]];
+        }
+        if (class_exists('PhpParser\Node\ArgPlaceholder')) {
+            $cases['php8.6.partialapply'] = ['php8.6.partialapply', 'Foo', ['nbMethods' => 1, 'number_operands_unique' => 1]];
+        }
+
         return $cases;
     }
 }
