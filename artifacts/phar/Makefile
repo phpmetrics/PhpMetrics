@@ -6,9 +6,6 @@ build-phar: test
 	@cp * -R /tmp/phpmetrics-build
 	@rm -Rf /tmp/phpmetrics-build/vendor /tmp/phpmetrics-build/composer.lock /tmp/phpmetrics-build/tooling /tmp/phpmetrics-build/releases /tmp/phpmetrics-build/downloads /tmp/phpmetrics-build/build
 
-	@echo Releasing phar
-	@sed -i "s/<VERSION>/$CURRENT_TAG/g" /tmp/phpmetrics-build/artifacts/phar/build.php
-
 	@echo Installing dependencies
 	@# Pin the platform so the phar always bundles the same php-parser, whatever
 	@# the PHP version of the machine building it. 7.4 is the lowest version
