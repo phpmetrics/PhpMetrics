@@ -61,19 +61,48 @@ class SupportedVersionTest extends TestCase
         if (version_compare(PHP_VERSION, '8.3.0', '>=')) {
             $cases['php8.3.jsonconst'] = ['php8.3.jsonconst', 'Foo', ['nbMethods' => 1, 'number_operands_unique' => 1]];
         }
-        if (version_compare(PHP_VERSION, '8.4.0', '>=')) {
+
+        // From here on, parsing does not require running on the version being
+        // parsed: nikic/php-parser emulates the newer tokens on older runtimes.
+        // Only the installed parser version matters, so probe the nodes it
+        // introduced rather than PHP_VERSION.
+        if (class_exists('PhpParser\Node\PropertyHook')) {
             $cases['php8.4.propertyhook'] = ['php8.4.propertyhook', 'Foo', ['nbMethods' => 0, 'number_operands_unique' => 2]];
         }
-
-        // Parsing 8.5 and 8.6 syntax does not require running on 8.5 or 8.6:
-        // nikic/php-parser emulates the newer tokens on older runtimes. Only the
-        // installed parser version matters, so probe the nodes it introduced
-        // rather than PHP_VERSION.
         if (class_exists('PhpParser\Node\Expr\BinaryOp\Pipe')) {
-            $cases['php8.5.pipe'] = ['php8.5.pipe', 'Foo', ['nbMethods' => 1, 'number_operands_unique' => 1]];
+            // The pipe is a binary operator, so it is counted as a Halstead
+            // operator, and it is not a decision point, so it leaves the CCN alone.
+            $cases['php8.5.pipe'] = ['php8.5.pipe', 'Foo', [
+                'nbMethods' => 1,
+                'ccn' => 1,
+                'ccnMethodMax' => 1,
+                'number_operators' => 3,
+                'number_operators_unique' => 2,
+                'number_operands' => 4,
+                'number_operands_unique' => 2,
+            ]];
+            $cases['php8.5.syntax'] = ['php8.5.syntax', 'Foo', [
+                'nbMethods' => 3,
+                'number_operands' => 10,
+                'number_operands_unique' => 8,
+            ]];
         }
         if (class_exists('PhpParser\Node\ArgPlaceholder')) {
-            $cases['php8.6.partialapply'] = ['php8.6.partialapply', 'Foo', ['nbMethods' => 1, 'number_operands_unique' => 1]];
+            // Each placeholder is an operand: "?", "..." and the named "subject: ?"
+            // are three distinct ones here.
+            $cases['php8.6.partialapply'] = ['php8.6.partialapply', 'Foo', [
+                'nbMethods' => 3,
+                'ccn' => 1,
+                'number_operators' => 4,
+                'number_operators_unique' => 2,
+                'number_operands' => 12,
+                'number_operands_unique' => 7,
+            ]];
+            $cases['php8.6.syntax'] = ['php8.6.syntax', 'Foo', [
+                'nbMethods' => 0,
+                'number_operands' => 2,
+                'number_operands_unique' => 2,
+            ]];
         }
 
         return $cases;

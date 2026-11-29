@@ -81,6 +81,23 @@ class HalsteadVisitor extends NodeVisitorAbstract
                     return;
                 }
 
+                // Argument placeholders: the "?" and "..." of the PHP 8.6 partial
+                // function application, and the "..." of the PHP 8.1 first-class
+                // callable syntax. A placeholder is a parameter of the closure being
+                // built, so it counts as an operand, just like the Param of a regular
+                // function. Named placeholders ("str_replace(subject: ?)") keep their
+                // own identity.
+                // instanceof against a class the installed parser does not ship simply
+                // returns false, so this stays compatible with php-parser v3 and v4.
+                if ($node instanceof Node\ArgPlaceholder || $node instanceof Node\VariadicPlaceholder) {
+                    $name = get_class($node);
+                    if (isset($node->name)) {
+                        $name .= ':' . $node->name;
+                    }
+                    array_push($operands, $name);
+                    return;
+                }
+
                 if ($node instanceof Node\Expr\Cast
                     || $node instanceof Node\Expr\Variable
                     || $node instanceof Node\Param

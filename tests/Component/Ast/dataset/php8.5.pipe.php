@@ -4,6 +4,6 @@ class Foo
 {
     public function bar($a)
     {
-        return $a |> strtoupper(...);
+        return $a |> trim(...) |> strtoupper(...);
     }
 }

@@ -2,8 +2,20 @@
 
 class Foo
 {
-    public function bar($a)
+    public function bar($items)
     {
-        return str_contains($a, ?);
+        $strip = str_replace(' ', '', ?);
+
+        return array_map($strip, $items);
+    }
+
+    public function baz()
+    {
+        return str_replace(' ', ...);
+    }
+
+    public function qux()
+    {
+        return str_replace(subject: ?, search: ' ', replace: '');
     }
 }
