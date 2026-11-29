@@ -59,6 +59,14 @@ class HalsteadVisitor extends NodeVisitorAbstract
             $operators = [];
 
             iterate_over_node($node, function ($node) use (&$operators, &$operands) {
+                // The PHP 8.5 pipe is a binary operator in the grammar, but it is
+                // syntax for a function call: "$a |> f(...)" is "f($a)". Calls are not
+                // counted as operators here, so counting the pipe would make the same
+                // algorithm look heavier only because it is written with pipes.
+                if ($node instanceof Node\Expr\BinaryOp\Pipe) {
+                    return;
+                }
+
                 if ($node instanceof Node\Expr\BinaryOp
                     || $node instanceof Node\Expr\AssignOp
                     || $node instanceof Stmt\If_
@@ -78,6 +86,24 @@ class HalsteadVisitor extends NodeVisitorAbstract
                     && isset($node->var)
                     && $node->var instanceof Node\Expr\Variable
                 ) {
+                    return;
+                }
+
+                // The "?" of the PHP 8.6 partial function application is a parameter of
+                // the closure being built, so it is an operand, just like the Param of
+                // a regular function. A named one ("str_replace(subject: ?)") keeps its
+                // own identity.
+                // The "..." of "f(...)" is deliberately left out: it carries no
+                // identity of its own, it only says "refer to f instead of calling it",
+                // and callee names are not operands here either.
+                // instanceof against a class the installed parser does not ship simply
+                // returns false, so this stays compatible with php-parser v3 and v4.
+                if ($node instanceof Node\ArgPlaceholder) {
+                    $name = get_class($node);
+                    if (isset($node->name)) {
+                        $name .= ':' . $node->name;
+                    }
+                    array_push($operands, $name);
                     return;
                 }
 

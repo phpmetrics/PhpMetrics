@@ -61,8 +61,51 @@ class SupportedVersionTest extends TestCase
         if (version_compare(PHP_VERSION, '8.3.0', '>=')) {
             $cases['php8.3.jsonconst'] = ['php8.3.jsonconst', 'Foo', ['nbMethods' => 1, 'number_operands_unique' => 1]];
         }
-        if (version_compare(PHP_VERSION, '8.4.0', '>=')) {
+
+        // From here on, parsing does not require running on the version being
+        // parsed: nikic/php-parser emulates the newer tokens on older runtimes.
+        // Only the installed parser version matters, so probe the nodes it
+        // introduced rather than PHP_VERSION.
+        if (class_exists('PhpParser\Node\PropertyHook')) {
             $cases['php8.4.propertyhook'] = ['php8.4.propertyhook', 'Foo', ['nbMethods' => 0, 'number_operands_unique' => 2]];
+        }
+        if (class_exists('PhpParser\Node\Expr\BinaryOp\Pipe')) {
+            // The pipe is syntax for a function call, so Foo (piped) and Baz
+            // (nested calls) must come out identical, down to the volume.
+            $pipeExpectation = [
+                'nbMethods' => 1,
+                'ccn' => 1,
+                'ccnMethodMax' => 1,
+                'number_operators' => 1,
+                'number_operators_unique' => 1,
+                'number_operands' => 2,
+                'number_operands_unique' => 1,
+                'volume' => 3.0,
+            ];
+            $cases['php8.5.pipe (piped)'] = ['php8.5.pipe', 'Foo', $pipeExpectation];
+            $cases['php8.5.pipe (nested calls)'] = ['php8.5.pipe', 'Baz', $pipeExpectation];
+            $cases['php8.5.syntax'] = ['php8.5.syntax', 'Foo', [
+                'nbMethods' => 3,
+                'number_operands' => 10,
+                'number_operands_unique' => 8,
+            ]];
+        }
+        if (class_exists('PhpParser\Node\ArgPlaceholder')) {
+            // "?" and the named "subject: ?" are two distinct operands here. The
+            // "..." of "str_replace(' ', ...)" is not one.
+            $cases['php8.6.partialapply'] = ['php8.6.partialapply', 'Foo', [
+                'nbMethods' => 3,
+                'ccn' => 1,
+                'number_operators' => 4,
+                'number_operators_unique' => 2,
+                'number_operands' => 11,
+                'number_operands_unique' => 6,
+            ]];
+            $cases['php8.6.syntax'] = ['php8.6.syntax', 'Foo', [
+                'nbMethods' => 0,
+                'number_operands' => 2,
+                'number_operands_unique' => 2,
+            ]];
         }
 
         return $cases;

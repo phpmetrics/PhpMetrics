@@ -31,10 +31,8 @@ class Reporter
 
     public function generate(Metrics $metrics)
     {
-        if ($this->config->has('quiet')) {
-            return;
-        }
-
+        // "--quiet" silences the terminal, which the Output already handles. It must
+        // not skip writing the file the user explicitly asked for.
         $logFile = $this->config->get('report-json');
         if (!$logFile) {
             return;
