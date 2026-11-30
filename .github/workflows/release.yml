@@ -56,10 +56,11 @@ jobs:
             -   name: Install Composer dependencies
                 run: composer install --no-interaction --prefer-dist --no-progress
 
-            # debhelper (dh) is needed by dpkg-buildpackage for the .deb and
-            # is not preinstalled on ubuntu-latest runners
+            # debhelper (dh) is needed by dpkg-buildpackage for the .deb, and
+            # dpkg-checkbuilddeps requires the build-essential package itself
+            # (not just a compiler). Neither is preinstalled on ubuntu-latest.
             -   name: Install Debian packaging tools
-                run: sudo apt-get update && sudo apt-get install -y --no-install-recommends debhelper
+                run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential debhelper
 
             # Before the build, unlike the `new_git_version` target which built
             # first: getVersion() and the Debian changelog are baked into the
