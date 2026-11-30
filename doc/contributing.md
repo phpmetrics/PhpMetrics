@@ -34,48 +34,65 @@ No Pull Request that modifies the `require` block will be accepted.
 
 ## Releasing
 
-Please NEVER tag manually.
+Releases are cut by the `Release` GitHub Actions workflow
+(`.github/workflows/release.yml`). Never tag by hand.
 
-### Requirements
+### Cutting a release
 
-You will need to install :
+Open the [`Release` workflow](https://github.com/phpmetrics/PhpMetrics/actions/workflows/release.yml),
+click "Run workflow" and give the version.
 
-+ [`docker`](https://www.docker.com/)
-+ [make](https://www.gnu.org/software/make/)
+The version MUST start with `v` and follow the `vX.Y.Z` format. An optional
+`rcN`, `alphaN` or `betaN` suffix is allowed (e.g. `v3.0.0rc9`). The workflow
+refuses any other format, and refuses a tag that already exists.
 
-### Usage
+The workflow always checks out `master`, whatever branch it is dispatched from,
+then:
 
-This command updates the version in the sources, commits, then creates and
-pushes the git tag:
+1. bumps the version in the sources (`make tag`), including `getVersion()` and
+   the Debian changelog;
+2. runs the test suite on PHP 8.3, builds the phar, the Debian package and
+   the standalone binaries (`make build`), then runs the `binary` test group
+   against them;
+3. commits the bump and the artifacts, tags that commit and pushes the tag.
+   `master` is protected and never receives this commit: it only lives under
+   the tag, which is why `getVersion()` on `master` lags behind the latest tag;
+4. publishes a GitHub release with generated notes and the artifacts attached.
 
-```bash
-make release TAG=<vx.y.z>
-# where x is the major version, y is the minor version and z is the patch version
-```
+The workflow tests a single PHP version. Make sure the CI matrix is green on
+`master` before releasing.
 
-The tag MUST start with `v` and follow the `vX.Y.Z` format; an optional
-`rcN`, `alphaN` or `betaN` suffix is allowed (e.g. `v3.0.0rc9`). Any other
-format is refused, both by `make release` and by the workflow.
+### Promoting the release
 
-Once the tag is pushed, the `Release` GitHub Actions workflow
-(`.github/workflows/release.yml`) takes over: it runs the test suite, builds
-the artifacts (phar, Debian package, standalone binaries) and creates a
-**draft release** on GitHub with everything attached and generated notes.
+Every release is published as a **pre-release**, so GitHub never labels it
+"latest" on its own. Download the artifacts from the
+[releases page](https://github.com/phpmetrics/PhpMetrics/releases), check
+them, then edit the release and untick "Set as a pre-release".
 
-Last manual step: open the draft on the
-[releases page](https://github.com/phpmetrics/PhpMetrics/releases), review
-the notes, and publish it.
+Promoting triggers the `Homebrew` workflow (`.github/workflows/homebrew.yml`).
+For a stable `vX.Y.Z` tag, it points `Formula/phpmetrics.rb` on `master` at
+the new phar and mirrors the formula to the `PhpMetrics/homebrew-phpmetrics`
+tap. Tags with an `rc`, `alpha` or `beta` suffix leave the formula untouched.
+The mirroring needs the `HOMEBREW_TAP_TOKEN` secret; without it, the workflow
+only updates the formula in this repository and prints a warning. The
+`Homebrew` workflow can also be run by hand with a version, to retry.
 
-Good to know:
+### When something goes wrong
 
-+ tags with an `rc`/`alpha`/`beta` suffix are automatically flagged as
-  pre-release; GitHub handles the "latest" label by itself (the most recent
-  published stable release is "latest", a pre-release never is);
-+ if the build failed or the assets must be regenerated, re-run the workflow
-  from the Actions tab (`Release` workflow, "Run workflow", give the tag);
-  it rebuilds and re-attaches the assets to the existing release (which can
-  go back to draft state: check the releases page and re-publish if needed);
-+ Packagist indexes git tags, not GitHub releases: composer users see the
-  version as soon as the tag is pushed, whatever the state of the GitHub
-  release. This is also why test tags must never be pushed to this
-  repository.
+If the workflow fails before the "Tag and push" step, nothing has been
+published: fix the cause and run it again with the same version.
+
+If it fails after the tag has been pushed, running it again is refused because
+the tag exists. Delete the tag (`git push origin :refs/tags/vX.Y.Z`), delete
+the GitHub release if one was created, then run the workflow again. Do it
+quickly: Packagist indexes git tags, not GitHub releases, so composer users may
+already see the version. For the same reason, never push a test tag to this
+repository.
+
+### Legacy: `make release`
+
+`make release TAG=vX.Y.Z` is the former local process: it builds inside the
+`phpmetrics/releasing` Docker image, then commits, tags and pushes from your
+machine. It is kept as a fallback when GitHub Actions is unavailable, and does
+not publish the GitHub release. It needs `docker`, `make` and an SSH agent
+with push access. Prefer the workflow.

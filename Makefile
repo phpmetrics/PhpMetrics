@@ -15,8 +15,8 @@ test:
 compatibility:
 	(docker run --rm -v `pwd`:/www --workdir=/www  php:5.6-cli find src -iname "*.php" -exec php -l {} \; |grep -v "Php7NodeTraverser.php" | grep -v "No syntax errors detected") && echo OK
 
-# Used for tag releasing
-# Don't use directly, use `make release` instead
+# Bumps the version in the sources. Called by the Release GitHub workflow
+# (.github/workflows/release.yml) and by the legacy `make release`.
 tag: check-tag
 	echo "New release: $(TAG)"
 	echo Releasing sources
@@ -35,7 +35,9 @@ tag: check-tag
 
 # Tag git with last release. master is protected and is never pushed to: the
 # commit only lives under the tag.
-new_git_version: build tag
+# `tag` runs before `build`: getVersion() and the Debian changelog are baked
+# into the phar and the .deb, so they must be bumped first.
+new_git_version: tag build
 	git add .github/ISSUE_TEMPLATE/Bug_report.md .github/ISSUE_TEMPLATE/Feature_request.md src/functions.php doc/installation.md artifacts/* releases/*
 	git commit -m "releasing `semver tag`"
 	git tag $(TAG) -m "releasing $(TAG)"
@@ -44,7 +46,10 @@ new_git_version: build tag
 docker:
 	docker build -t phpmetrics/releasing ./artifacts/releasing
 
-# Publish new release. Usage:
-#   make tag TAG=x.y.z
+# LEGACY. Releases are cut by the Release GitHub workflow: Actions > Release >
+# Run workflow, see doc/contributing.md. This target is only a fallback when
+# GitHub Actions is unavailable: it tags and pushes from your machine and does
+# not publish the GitHub release. Usage:
+#   make release TAG=vX.Y.Z
 release: check-tag docker
 	docker run -it --rm --mount type=bind,source=$$SSH_AUTH_SOCK,target=/ssh-agent --env SSH_AUTH_SOCK=/ssh-agent -v ~/.gitconfig:/etc/gitconfig -v $(PWD):/app -w /app phpmetrics/releasing make new_git_version TAG=$(TAG)
