@@ -109,7 +109,7 @@ phpmetrics (2.10.0) unstable; urgency=low
    * Merge pull request #539 from phpmetrics/composer_path 
    * releasing v2.8.2 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 21 Jul 2026 16:19:56 +0000
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 21 Jul 2026 16:19:56 +0000
 
 phpmetrics (3.0.0rc7) unstable; urgency=low
    * Prepare v3. WIP. 
@@ -221,7 +221,7 @@ phpmetrics (3.0.0rc7) unstable; urgency=low
    * [#533] Way to set the composer path 
    * Merge pull request #539 from phpmetrics/composer_path 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 21 Jul 2026 16:15:54 +0000
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 21 Jul 2026 16:15:54 +0000
 
 phpmetrics (3.0.0rc7) unstable; urgency=low
    * Prepare v3. WIP. 
@@ -322,7 +322,7 @@ phpmetrics (3.0.0rc7) unstable; urgency=low
    * updated documentation 
    * Updated logo 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 25 Sep 2025 05:20:57 +0000
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 25 Sep 2025 05:20:57 +0000
 
 phpmetrics (3.0.0rc7) unstable; urgency=low
    * Prepare v3. WIP. 
@@ -414,7 +414,7 @@ phpmetrics (3.0.0rc7) unstable; urgency=low
    * updated build 
    * releasing 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 07 Jul 2025 14:08:33 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 07 Jul 2025 14:08:33 +0200
 
 phpmetrics (3.0.0rc7) unstable; urgency=low
    * Prepare v3. WIP. 
@@ -504,7 +504,7 @@ phpmetrics (3.0.0rc7) unstable; urgency=low
    * #518 test about deferencing new without parenthesis in PHP 8.4 
    * updated build 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 07 Jul 2025 13:56:00 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 07 Jul 2025 13:56:00 +0200
 
 phpmetrics (3.0.0rc7) unstable; urgency=low
    * Prepare v3. WIP. 
@@ -594,7 +594,7 @@ phpmetrics (3.0.0rc7) unstable; urgency=low
    * #518 test about deferencing new without parenthesis in PHP 8.4 
    * updated build 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 07 Jul 2025 13:48:16 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 07 Jul 2025 13:48:16 +0200
 
 phpmetrics (3.0.0rc7) unstable; urgency=low
    * Prepare v3. WIP. 
@@ -683,7 +683,7 @@ phpmetrics (3.0.0rc7) unstable; urgency=low
    * Merge pull request #524 from phpmetrics/php84-standalone 
    * #518 test about deferencing new without parenthesis in PHP 8.4 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 07 Jul 2025 09:50:33 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 07 Jul 2025 09:50:33 +0200
 
 phpmetrics (2.8.1) unstable; urgency=low
    * Fix error in html template 
@@ -707,7 +707,7 @@ phpmetrics (2.8.1) unstable; urgency=low
    * Way to release via docker 
    * Merge pull request #489 from phpmetrics/way_to_release_with_docker 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Wed, 08 Mar 2023 15:03:36 +0000
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Wed, 08 Mar 2023 15:03:36 +0000
 
 phpmetrics (2.7.4) unstable; urgency=low
    * Fix readme file (#438) 
@@ -748,7 +748,7 @@ phpmetrics (2.7.4) unstable; urgency=low
    * Updates test for phpunit compatibility 
    * Merge pull request #475 from phpmetrics/phpunit-compatibility 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 24 Mar 2022 11:19:14 +0100
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 24 Mar 2022 11:19:14 +0100
 
 phpmetrics (2.7.4) unstable; urgency=low
    * Fix readme file (#438) 
@@ -784,7 +784,7 @@ phpmetrics (2.7.4) unstable; urgency=low
    * Merge pull request #467 from roelbaka/addJsonSummary 
    * Merge pull request #464 from denniscoorn-paqt/fix/complexity-table-columns 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Wed, 23 Mar 2022 22:00:37 +0100
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Wed, 23 Mar 2022 22:00:37 +0100
 
 phpmetrics (2.7.2) unstable; urgency=low
    * include by default the composer.json localized at the root dir 
@@ -795,14 +795,14 @@ phpmetrics (2.7.2) unstable; urgency=low
    * Fix issue with charts in groups - Closes #429, Closes #433 
    * Merge pull request #437 from phpmetrics/fix_issue_js 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 30 Jun 2020 22:31:52 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 30 Jun 2020 22:31:52 +0200
 
 phpmetrics (2.7.1) unstable; urgency=low
    * Fix path of reporter 
    * releasing v2.7.2 
    * include by default the composer.json localized at the root dir 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Sat, 27 Jun 2020 15:20:54 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Sat, 27 Jun 2020 15:20:54 +0200
 
 phpmetrics (2.7.0) unstable; urgency=low
    * Fixed colors of JSON file in markdown 
@@ -815,7 +815,7 @@ phpmetrics (2.7.0) unstable; urgency=low
    * releasing v2.7.1 
    * Fix path of reporter 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Sat, 27 Jun 2020 15:06:49 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Sat, 27 Jun 2020 15:06:49 +0200
 
 phpmetrics (2.6.2) unstable; urgency=low
    * New composer report and improved UI 
@@ -831,7 +831,7 @@ phpmetrics (2.6.2) unstable; urgency=low
    * Merge pull request #432 from pts-contrib/bug-431 
    * fix contribution typo 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Sat, 27 Jun 2020 14:56:42 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Sat, 27 Jun 2020 14:56:42 +0200
 
 phpmetrics (2.6.1) unstable; urgency=low
    * Improved UI with help and gradients 
@@ -842,7 +842,7 @@ phpmetrics (2.6.1) unstable; urgency=low
    * Group analyzed components by layer 
    * Merge pull request #428 from phpmetrics/config_group 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Fri, 26 Jun 2020 22:22:02 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Fri, 26 Jun 2020 22:22:02 +0200
 
 phpmetrics (2.6.0) unstable; urgency=low
    * Force GPG key for relasing 
@@ -856,7 +856,7 @@ phpmetrics (2.6.0) unstable; urgency=low
    * releasing v2.6.1 
    * Merge pull request #421 from phpmetrics/improved_ui 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 02 Apr 2020 22:21:45 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 02 Apr 2020 22:21:45 +0200
 
 phpmetrics (2.5.0) unstable; urgency=low
    * Documented how to release (#392) 
@@ -897,7 +897,7 @@ phpmetrics (2.5.0) unstable; urgency=low
    * Remove not useful constant 
    * Merge pull request #423 from phpmetrics/improved_code 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 02 Apr 2020 21:54:40 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 02 Apr 2020 21:54:40 +0200
 
 phpmetrics (2.4.1) unstable; urgency=low
    * Test on PHP 7.3 
@@ -956,7 +956,7 @@ phpmetrics (2.4.1) unstable; urgency=low
    * Merge pull request #407 from phpmetrics/issue-325-provide-miwoc 
    * fix releasing script 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Sat, 28 Mar 2020 14:29:40 +0100
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Sat, 28 Mar 2020 14:29:40 +0100
 
 phpmetrics (2.4.0) unstable; urgency=low
    * Fix template type 
@@ -991,7 +991,7 @@ phpmetrics (2.4.0) unstable; urgency=low
    * update readme file 
    * Merge branch 'master' of github.com:phpmetrics/PhpMetrics 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 12 Dec 2019 09:01:35 +0100
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Thu, 12 Dec 2019 09:01:35 +0100
 
 phpmetrics (2.0.0-rc) unstable; urgency=low
    * way to get infos about unexpected bugs 
@@ -1187,7 +1187,7 @@ phpmetrics (2.0.0-rc) unstable; urgency=low
    * Retain the old ccn and add wmc as new metric 
    * Merge pull request #362 from UFOMelkor/hotfix/remain-ccn 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 10 Jul 2018 19:17:23 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 10 Jul 2018 19:17:23 +0200
 
 phpmetrics (2.4.0) unstable; urgency=low
    * HotFix #317: Bad assignement on item classmetrics.
@@ -1243,7 +1243,7 @@ phpmetrics (2.4.0) unstable; urgency=low
    * Adjust cc violation limits
    * Merge pull request #358 from UFOMelkor/feature/cc-violation-adjustments
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 09 Jul 2018 14:22:08 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 09 Jul 2018 14:22:08 +0200
 
 phpmetrics (2.3.0) unstable; urgency=low
    * Fix missing escapeshellarg on git command arguments to avoid security and access troubles. 
@@ -1254,7 +1254,7 @@ phpmetrics (2.3.0) unstable; urgency=low
    * HotFix #317: Bad assignement on item classmetrics. 
    * Merge pull request #319 from phpmetrics/hotfix-classmetric 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Fri, 13 Oct 2017 18:11:18 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Fri, 13 Oct 2017 18:11:18 +0200
 
 phpmetrics (2.2.0) unstable; urgency=low
    * fix: disabled deb artifact 
@@ -1328,7 +1328,7 @@ phpmetrics (2.2.0) unstable; urgency=low
    * Merge pull request #316 from phpmetrics/fix-315 
    * Merge pull request #318 from phpmetrics/fix-317 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Fri, 13 Oct 2017 18:01:53 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Fri, 13 Oct 2017 18:01:53 +0200
 
 phpmetrics (2.1.0) unstable; urgency=low
    * added calculation for max cyclomatic complexity for method in class 
@@ -1413,7 +1413,7 @@ phpmetrics (2.1.0) unstable; urgency=low
    * Fix bad carridge return when displaying the version. 
    * Merge pull request #313 from phpmetrics/fix-release 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Fri, 22 Sep 2017 11:32:45 +0200
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Fri, 22 Sep 2017 11:32:45 +0200
 
 phpmetrics (1.9.2) unstable; urgency=low
    * Removed unneeded code 
@@ -1502,7 +1502,7 @@ phpmetrics (1.9.2) unstable; urgency=low
    * moved directory of releases in order to prevserve v1 compatibility 
    * forced version of phar 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 30 Jan 2017 06:17:27 +0100
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 30 Jan 2017 06:17:27 +0100
 
 phpmetrics (1.9.2) unstable; urgency=low
    * Removed unneeded code 
@@ -1591,7 +1591,7 @@ phpmetrics (1.9.2) unstable; urgency=low
    * moved directory of releases in order to prevserve v1 compatibility 
    * forced version of phar 
 
-  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 30 Jan 2017 06:17:05 +0100
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Mon, 30 Jan 2017 06:17:05 +0100
 
 phpmetrics (1.8.2) unstable; urgency=low
 

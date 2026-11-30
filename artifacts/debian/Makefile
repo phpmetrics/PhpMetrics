@@ -27,7 +27,7 @@ changelog-deb:
 	@git log $(CURRENT_TAG)..HEAD --pretty=format:'   * %s ' --reverse >> /tmp/changelog
 	@echo >> /tmp/changelog
 	@echo >> /tmp/changelog
-	@echo  "  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  $(shell date --rfc-2822)" >> /tmp/changelog
+	@echo " -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  $(shell date --rfc-2822)" >> /tmp/changelog
 	@echo >> /tmp/changelog
 	@# prepend to changelog
 	@cat /tmp/changelog|cat - artifacts/debian/changelog > /tmp/out && mv /tmp/out artifacts/debian/changelog
