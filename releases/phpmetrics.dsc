@@ -2,7 +2,7 @@ Format: 1.0
 Source: phpmetrics
 Binary: phpmetrics
 Architecture: all
-Version: 2.10.0
+Version: 2.12.0
 Maintainer: Jean-François Lépine <lepinejeanfrancois@yahoo.fr>
 Homepage: http://www.phpmetrics.org
 Standards-Version: 0.0.0
@@ -12,8 +12,8 @@ Build-Depends: make
 Package-List:
  phpmetrics deb base optional arch=all
 Checksums-Sha1:
- 406e94f35c001c042899e682a570c09d14b4354d 858282 phpmetrics_2.10.0.tar.gz
+ 0b6f89b05c6cf457c81c0e9fef34a9c5dff94be5 883714 phpmetrics_2.12.0.tar.gz
 Checksums-Sha256:
- 91b847b9cabe3195ba16b96cbaa66ce6b737b17caac8d98d91c0f3d4ff1bf06a 858282 phpmetrics_2.10.0.tar.gz
+ dfe779a989f37359a85c7b5a1b53280381c3cdbbae41cd5106ecb4d407429e5d 883714 phpmetrics_2.12.0.tar.gz
 Files:
- 295239b4952ff13e04b95497312d6e36 858282 phpmetrics_2.10.0.tar.gz
+ a1f95c9b09c25a793926d93f84036247 883714 phpmetrics_2.12.0.tar.gz

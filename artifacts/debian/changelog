@@ -1,3 +1,31 @@
+phpmetrics (2.12.0) unstable; urgency=low
+   * Add support section to README 
+   * Merge pull request #547 from phpmetrics/doc-support 
+   * docs: align PHP support with CI 
+   * Merge pull request #548 from oiahoon/docs/php-version-support 
+   * Fix PHP deprecations in violation rules 
+   * feat: support PHP 8.6 syntax in analysis and CI 
+   * build: bundle nikic/php-parser 5 in the phar 
+   * feat: count argument placeholders as Halstead operands 
+   * fix: do not count the pipe operator as a Halstead operator 
+   * fix(release): scope CURRENT_TAG to the major being released 
+   * chore(release): drop the dead <VERSION> substitution from the phar build 
+   * fix: analyze every directory passed on the command line, not just the last one 
+   * fix: keep writing JSON and CSV reports in quiet mode 
+   * Merge pull request #552 from Dmitkondratiev/fix/violation-php-deprecations 
+   * fix: avoid by-reference foreach on cast object (PHP 7.0) 
+   * Merge pull request #553 from phpmetrics/sillage/ws-308-update-nikic-php-parser-in-composer-lock 
+   * Merge pull request #554 from phpmetrics/sillage/ws-310-rebuild-the-phar-with-php-parser-5 
+   * docs: document the GitHub release workflow and mark make release as legacy 
+   * Merge pull request #555 from phpmetrics/docs/release-process 
+   * fix(release): indent Debian changelog trailer with a single space 
+   * Merge pull request #556 from phpmetrics/fix/deb-changelog-trailer 
+   * fix(release): install build-essential for dpkg-buildpackage 
+   * fix: never analyze the launcher itself when its name is not phpmetrics 
+   * Merge pull request #557 from phpmetrics/fix/release-build-deps 
+
+ -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Tue, 01 Dec 2026 08:33:17 +0000
+
 phpmetrics (2.10.0) unstable; urgency=low
    * Prepare v3. WIP. 
    * Rebase on master (current 2.8.1) with adaptation for 3.x. Coverage got down. WIP. 
@@ -1619,6 +1647,8 @@ phpmetrics (1.8.2) unstable; urgency=low
    * wip debian
 
  -- Jean-François Lépine <lepinejeanfrancois@yahoo.fr>  Wed, 24 Feb 2016 17:44:56 +0100
+
+
 
 
 
