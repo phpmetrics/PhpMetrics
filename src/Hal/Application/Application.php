@@ -19,10 +19,15 @@ use Hal\Violation\ViolationParser;
 class Application
 {
     /**
-     * @param array $argv
+     * @param array $argv PHP's $argv: the first item is the script name
      */
     public function run(array $argv)
     {
+        // Drop the script name whatever it is called (phpmetrics,
+        // phpmetrics.phar, phpmetrics-linux-x86_64...): the parser would
+        // otherwise take it for a directory to analyze.
+        array_shift($argv);
+
         // formatter
         $output = new CliOutput();
 

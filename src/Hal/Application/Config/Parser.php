@@ -6,16 +6,15 @@ use Hal\Application\Config\File\ConfigFileReaderFactory;
 
 class Parser
 {
+    /**
+     * @param array $argv command line arguments, without the script name
+     */
     public function parse(array $argv)
     {
         $config = new Config();
 
         if (count($argv) === 0) {
             return $config;
-        }
-
-        if (preg_match('!\.php$!', $argv[0]) || preg_match('!phpmetrics$!', $argv[0]) || preg_match('!phpmetrics.phar$!', $argv[0])) {
-            array_shift($argv);
         }
 
         // Checking for a configuration file option key and importing options
