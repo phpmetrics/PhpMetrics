@@ -26,16 +26,42 @@ class PharTest extends \PHPUnit\Framework\TestCase
      * artifacts/phar/Makefile), so the bundled parser does not depend on the
      * PHP version of the build machine. It must be the same major as a composer
      * install, otherwise the phar reports different metrics (#551).
+     *
+     * The pin is 7.4, the lowest PHP version branch 5 supports, so it must not
+     * hold the phar back to a release predating the syntax we claim to parse:
+     * ArgPlaceholder lands in 5.9, the first one covering both PHP 8.5 and 8.6.
      */
     public function testPharBundlesPhpParser5(): void
     {
-        $manifest = 'phar://' . realpath($this->phar) . '/vendor/composer/installed.php';
+        $root = 'phar://' . realpath($this->phar);
+        $manifest = $root . '/vendor/composer/installed.php';
         $this->assertFileExists($manifest);
 
         $installed = include $manifest;
 
         $this->assertArrayHasKey('nikic/php-parser', $installed['versions']);
         $this->assertStringStartsWith('5.', $installed['versions']['nikic/php-parser']['version']);
+        $this->assertFileExists($root . '/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Pipe.php');
+        $this->assertFileExists($root . '/vendor/nikic/php-parser/lib/PhpParser/Node/ArgPlaceholder.php');
+    }
+
+    /**
+     * End to end counterpart of the assertion above: the syntax fixtures the
+     * unit tests parse through ParserFactoryBridge must also go through the
+     * phar, whose vendor tree is resolved by a separate composer run.
+     */
+    public function testPharParsesTheWholeSyntaxDataset(): void
+    {
+        $command = sprintf(
+            '%s --exclude="" %s 2>&1',
+            escapeshellarg($this->phar),
+            escapeshellarg(__DIR__ . '/../Component/Ast/dataset')
+        );
+
+        $output = shell_exec($command);
+
+        $this->assertStringNotContainsString('Cannot parse', $output);
+        $this->assertStringContainsString('LOC', $output);
     }
 
     public function testICanRunPhar(): void
