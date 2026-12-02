@@ -38,7 +38,7 @@
     "require": {
         "ext-dom": "*",
         "ext-tokenizer": "*",
-        "nikic/php-parser": "^3|^4|^5"
+        "nikic/php-parser": "^3|^4|^5.9"
     },
     "bin": [
         "bin/phpmetrics"
