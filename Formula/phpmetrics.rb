@@ -21,7 +21,7 @@
 # even for a user who already has one.
 class Phpmetrics < Formula
   desc "Static analyzer for PHP: coupling, cyclomatic complexity, maintainability index"
-  homepage "https://phpmetrics.github.io/website/"
+  homepage "https://phpmetrics.github.io/"
   # Homebrew reads the version off the tag in the url, dropping the "v" prefix.
   url "https://github.com/PhpMetrics/PhpMetrics/releases/download/v2.9.0/phpmetrics.phar"
   sha256 "52c1f14aa0b94695eb34cd1d0049ce7f6a7f89d7d3c3d46bfa45526d3412698a"
@@ -46,7 +46,7 @@ class Phpmetrics < Formula
   end
 
   test do
-    # --version prints "PhpMetrics <version> <http://www.phpmetrics.org>"
+    # --version prints "PhpMetrics <version> <https://phpmetrics.github.io/>"
     assert_match version.to_s, shell_output("#{bin}/phpmetrics --version")
 
     (testpath/"src/Foo.php").write <<~PHP
