@@ -26,7 +26,7 @@
         <ul class="navigation-list float-right">
             <li class="navigation-item">
                 <a class="navigation-link" href="https://github.com/phpmetrics/phpmetrics">Support</a>
-                <a class="navigation-link" href="https://phpmetrics.github.io/website/">Documentation</a>
+                <a class="navigation-link" href="https://phpmetrics.github.io/docs/">Documentation</a>
             </li>
         </ul>
     </div>

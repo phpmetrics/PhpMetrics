@@ -20,7 +20,7 @@
             "role": "Copyright Holder"
         }
     ],
-    "homepage": "http://www.phpmetrics.org",
+    "homepage": "https://phpmetrics.github.io/",
     "support": {
         "issues": "https://github.com/PhpMetrics/PhpMetrics/issues"
     },

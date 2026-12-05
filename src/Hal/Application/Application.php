@@ -52,7 +52,7 @@ class Application
         // Version
         if ($config->has('version')) {
             $output->writeln(sprintf(
-                "PhpMetrics %s <http://www.phpmetrics.org>\nby Jean-François Lépine <https://twitter.com/Halleck45>\n",
+                "PhpMetrics %s <https://phpmetrics.github.io/>\nby Jean-François Lépine <https://twitter.com/Halleck45>\n",
                 getVersion()
             ));
             exit(0);
