@@ -69,6 +69,21 @@ class GitChanges
         $history = [];
         $dateFormat = 'Y-W';
 
+        $directory = escapeshellarg(realpath(dirname(current($this->files))));
+        $root = realpath(trim((string) shell_exec(
+            sprintf('cd %s && %s rev-parse --show-toplevel', $directory, escapeshellarg($bin))
+        )));
+
+        $analyzed = [];
+
+        foreach ($this->files as $analyzedFile) {
+            $real = realpath($analyzedFile);
+
+            if (false !== $real) {
+                $analyzed[$real] = true;
+            }
+        }
+
         // calculate statistics
         $firstCommitDate = null;
         $commitsByFile = [];
@@ -105,19 +120,25 @@ class GitChanges
                     $firstCommitDate = $timestamp;
                 }
 
-                // author
-                if (!isset($authors[$author])) {
-                    $authors[$author] = ['nbFiles' => 0, 'commits' => 0, 'additions' => 0, 'removes' => 0];
-                }
-                $authors[$author]['commits']++;
+                $commitCounted = false;
             } else {
                 if (preg_match('!(\d+)\s+(\d+)\s+(.*)!', $line, $matches)) {
                     // additions and changes for each file
                     list(, $additions, $removes, $filename) = $matches;
 
-                    if (!$this->doesThisFileShouldBeCounted($filename)) {
+                    if (!$this->doesThisFileShouldBeCounted($filename, $root, $analyzed)) {
                         // we don't care about all files
                         continue;
+                    }
+
+                    if (!$commitCounted) {
+                        $commitCounted = true;
+
+                        if (!isset($authors[$author])) {
+                            $authors[$author] = ['nbFiles' => 0, 'commits' => 0, 'additions' => 0, 'removes' => 0];
+                        }
+
+                        $authors[$author]['commits']++;
                     }
 
                     // global history
@@ -132,11 +153,9 @@ class GitChanges
                     $commitsByFile[$filename]++;
 
                     // author
-                    if (isset($author)) {
-                        $authors[$author]['nbFiles']++;
-                        $authors[$author]['additions'] += $additions;
-                        $authors[$author]['removes'] += $removes;
-                    }
+                    $authors[$author]['nbFiles']++;
+                    $authors[$author]['additions'] += $additions;
+                    $authors[$author]['removes'] += $removes;
                 }
             }
         }
@@ -170,12 +189,12 @@ class GitChanges
         }
     }
 
-    /**
-     * @param $file
-     * @return int
-     */
-    private function doesThisFileShouldBeCounted($file)
+    private function doesThisFileShouldBeCounted(string $file, string|false $root, array $analyzed): bool
     {
-        return preg_match('!\.(php|inc)$!i', $file);
+        if (!preg_match('!\.(php|inc)$!i', $file)) {
+            return false;
+        }
+
+        return false !== $root && isset($analyzed[$root . DIRECTORY_SEPARATOR . $file]);
     }
 }
