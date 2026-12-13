@@ -27,7 +27,7 @@ jobs:
         env:
             VERSION: ${{ inputs.version }}
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v5
                 with:
                     # Releases are always cut from master, whatever branch the
                     # workflow has been dispatched from.

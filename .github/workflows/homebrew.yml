@@ -39,7 +39,7 @@ jobs:
         env:
             TAP_REPOSITORY: PhpMetrics/homebrew-phpmetrics
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v5
                 with:
                     # The formula is committed back to master, whatever branch
                     # the workflow has been dispatched from.
