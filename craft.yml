@@ -1,4 +1,7 @@
-php-version: 8.4
+# Kept in sync with artifacts/standalone/Makefile: the standalone binaries all
+# embed the same runtime. 8.5 and not 8.6 because phpacker/php-bin, which ships
+# the runtimes phpacker embeds, stops at 8.5.
+php-version: 8.5
 extensions: "apcu,phar,curl,dom,fileinfo,filter,intl,mbstring,mysqlnd,openssl,tokenizer,zlib"
 sapi: micro
 build-options:
