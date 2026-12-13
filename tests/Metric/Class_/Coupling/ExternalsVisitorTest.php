@@ -53,8 +53,10 @@ class ExternalsVisitorTest extends \PHPUnit\Framework\TestCase
             [ __DIR__ . '/../../examples/externals1.php', 'NS1\\A', ['NS2\\B']],
         ];
 
-        // at least php 8.4:
-        if (version_compare(PHP_VERSION, '8.0.0', '>=')) {
+        // Parsing `new Foo()->bar()` does not require running on PHP 8.4: the
+        // parser emulates the newer tokens on older runtimes. Only its own
+        // version matters, and branch 5 is the one that knows this syntax.
+        if (class_exists('PhpParser\PhpVersion')) {
             $cases[] = [ __DIR__ . '/../../examples/php8.4.dereferencing_new.php', 'A', ['NS1\\B']];
         }
 
