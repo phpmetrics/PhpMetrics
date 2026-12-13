@@ -1,4 +1,4 @@
-FROM php:8.4
+FROM php:8.6
 
 LABEL org.opencontainers.image.authors="niconoe- <nicolas.giraud.dev@gmail.com>"
 
