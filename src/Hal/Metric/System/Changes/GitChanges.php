@@ -189,7 +189,13 @@ class GitChanges
         }
     }
 
-    private function doesThisFileShouldBeCounted(string $file, string|false $root, array $analyzed): bool
+    /**
+     * @param string       $file
+     * @param string|false $root
+     * @param array        $analyzed
+     * @return bool
+     */
+    private function doesThisFileShouldBeCounted($file, $root, array $analyzed)
     {
         if (!preg_match('!\.(php|inc)$!i', $file)) {
             return false;

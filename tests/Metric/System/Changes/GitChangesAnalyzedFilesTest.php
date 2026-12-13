@@ -51,7 +51,7 @@ class GitChangesAnalyzedFilesTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals(3, $metrics->get('git')->get('authors')['Dev']['commits']);
     }
 
-    private function calculate(Config $config): Metrics
+    private function calculate(Config $config)
     {
         $metrics = new Metrics();
         (new GitChanges($config, [$this->repository . '/src/A.php']))->calculate($metrics);
@@ -59,7 +59,7 @@ class GitChangesAnalyzedFilesTest extends \PHPUnit\Framework\TestCase
         return $metrics;
     }
 
-    private function config(): Config
+    private function config()
     {
         $config = new Config();
         $config->set('git', 'git');
@@ -67,7 +67,7 @@ class GitChangesAnalyzedFilesTest extends \PHPUnit\Framework\TestCase
         return $config;
     }
 
-    private function git(string $arguments): void
+    private function git($arguments)
     {
         shell_exec(sprintf('cd %s && git %s 2>&1', escapeshellarg($this->repository), $arguments));
     }
