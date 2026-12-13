@@ -76,12 +76,15 @@ class ParserFactoryBridgeTest extends TestCase
     }
 
     /**
-     * Branches 3 and 4 are the only ones installable on a PHP 5.6 or 7.0 host,
+     * Branches 3 and 4 are the only ones installable on a PHP 5.6 to 7.3 host,
      * and they know nothing about this syntax. Only branch 5 is held to it.
+     *
+     * Branch 4 backported createForNewestSupportedVersion() as a migration
+     * shim, so only PhpParser\PhpVersion marks branch 5 apart.
      */
     private function skipUnlessParser5IsInstalled()
     {
-        if (!method_exists('PhpParser\ParserFactory', 'createForNewestSupportedVersion')) {
+        if (!class_exists('PhpParser\PhpVersion')) {
             $this->markTestSkipped('nikic/php-parser branch 3 or 4 is installed: modern syntax is out of its reach');
         }
     }
