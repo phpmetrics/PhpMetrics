@@ -22,7 +22,7 @@ jobs:
                 options: --privileged
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
 
             - name: Set up PHP ${{ matrix.php-version }}
               uses: shivammathur/setup-php@v2
@@ -52,7 +52,7 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
 
             - name: Set up PHP
               uses: shivammathur/setup-php@v2
