@@ -2,6 +2,7 @@
 
 namespace Hal\Report\Json;
 
+use Hal\Component\Json\JsonEncoder;
 use Hal\Application\Config\Config;
 use Hal\Component\Output\Output;
 use Hal\Metric\Consolidated;
@@ -43,6 +44,6 @@ class SummaryReporter
         }
 
         $summaryWriter = new SummaryWriter($metrics, new Consolidated($metrics), $this->config);
-        file_put_contents($logFile, json_encode($summaryWriter->getReport(), JSON_PRETTY_PRINT));
+        file_put_contents($logFile, JsonEncoder::encode($summaryWriter->getReport()));
     }
 }
