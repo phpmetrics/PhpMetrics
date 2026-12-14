@@ -2,6 +2,7 @@
 
 namespace Hal\Report\Json;
 
+use Hal\Component\Json\JsonEncoder;
 use Hal\Application\Config\Config;
 use Hal\Component\Output\Output;
 use Hal\Metric\Metrics;
@@ -41,6 +42,6 @@ class Reporter
             throw new \RuntimeException('You don\'t have permissions to write JSON report in ' . $logFile);
         }
 
-        file_put_contents($logFile, json_encode($metrics, JSON_PRETTY_PRINT));
+        file_put_contents($logFile, JsonEncoder::encode($metrics));
     }
 }
