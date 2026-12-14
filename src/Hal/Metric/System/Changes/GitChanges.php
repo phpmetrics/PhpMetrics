@@ -201,6 +201,9 @@ class GitChanges
             return false;
         }
 
+        // git always separates paths with "/", realpath() uses the OS separator
+        $file = str_replace('/', DIRECTORY_SEPARATOR, $file);
+
         return false !== $root && isset($analyzed[$root . DIRECTORY_SEPARATOR . $file]);
     }
 }
