@@ -58,6 +58,11 @@ class ExternalsVisitorTest extends \PHPUnit\Framework\TestCase
         // version matters, and branch 5 is the one that knows this syntax.
         if (class_exists('PhpParser\PhpVersion')) {
             $cases[] = [ __DIR__ . '/../../examples/php8.4.dereferencing_new.php', 'A', ['NS1\\B']];
+            $cases[] = [
+                __DIR__ . '/../../examples/externals-types.php',
+                'Example\\Repository',
+                ['Domain\\Order', 'Domain\\Customer', 'Example\\Readable', 'Example\\Writable'],
+            ];
         }
 
         return $cases;
