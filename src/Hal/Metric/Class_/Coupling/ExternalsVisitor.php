@@ -81,20 +81,12 @@ class ExternalsVisitor extends NodeVisitorAbstract
 
             foreach ($node->stmts as $stmt) {
                 if ($stmt instanceof Stmt\ClassMethod) {
-                    // return
                     if (isset($stmt->returnType)) {
-                        if ($stmt->returnType instanceof Node\Name\FullyQualified) {
-                            $this->pushToDependencies($dependencies, (string) $stmt->returnType);
-                        }
+                        $this->collectTypeDependencies($dependencies, $stmt->returnType);
                     }
 
-                    // Type hint of method's parameters
                     foreach ($stmt->params as $param) {
-                        if ($param->type) {
-                            if ($param->type instanceof Node\Name\FullyQualified) {
-                                $this->pushToDependencies($dependencies, (string) $param->type);
-                            }
-                        }
+                        $this->collectTypeDependencies($dependencies, $param->type);
                     }
 
                     // instantiations, static calls
@@ -134,6 +126,19 @@ class ExternalsVisitor extends NodeVisitorAbstract
             $class->set('externals', $dependencies);
             $class->set('parents', $parents);
             $class->set('implements', $interfaces);
+        }
+    }
+
+    private function collectTypeDependencies(array &$dependencies, $type)
+    {
+        if ($type instanceof Node\Name\FullyQualified) {
+            $this->pushToDependencies($dependencies, (string) $type);
+        } elseif ($type instanceof Node\NullableType) {
+            $this->collectTypeDependencies($dependencies, $type->type);
+        } elseif ($type instanceof Node\UnionType || $type instanceof Node\IntersectionType) {
+            foreach ($type->types as $member) {
+                $this->collectTypeDependencies($dependencies, $member);
+            }
         }
     }
 
