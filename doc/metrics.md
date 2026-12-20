@@ -126,9 +126,15 @@ cloc, loc, lloc
 
 ### Description
 
-**loc:** lines count      
-**cloc:** lines count without multiline comments    
-**lloc:** lines count without empty lines    
+These metrics use the pretty-printed class, trait, or function, not the original
+source file. The printer can change line breaks and adds a PHP opening tag.
+
+- **`loc`:** Total lines in the pretty-printed code, excluding the generated
+  `<?php` line.
+- **`cloc`:** Lines counted as comments, including `//` and `#` comments and
+  the lines in `/* ... */` blocks.
+- **`lloc`:** Lines remaining after removing comments and blank lines. This
+  count includes the generated `<?php` line.
 
 ### Links
     
