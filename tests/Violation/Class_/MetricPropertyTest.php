@@ -22,7 +22,7 @@ class MetricPropertyTest extends \PHPUnit\Framework\TestCase
         $metric->set('violations', new Violations());
         $metric->set('nbMethodsPublic', 9);
         $metric->set('lcom', 3);
-        $metric->set('externals', array_fill(0, 10, 'Dependency'));
+        $metric->set('externals', range('A', 'J'));
         $metric->set('bugs', 1);
         $metric->set('numberOfUnitTests', 0);
         $metric->set('lloc', 200);

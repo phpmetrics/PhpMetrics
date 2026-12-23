@@ -16,7 +16,7 @@ class BlobTest extends \PHPUnit\Framework\TestCase
      * @dataProvider provideExamples
      */
     #[DataProvider('provideExamples')]
-    public function testGlobIsFound($expected, $nbMethodsPublic, $lcom, $nbExternals): void
+    public function testGlobIsFound($expected, $nbMethodsPublic, $lcom, array $externals): void
     {
         $class = $this->getMockBuilder(ClassMetric::class)->disableOriginalConstructor()->getMock();
 
@@ -25,7 +25,7 @@ class BlobTest extends \PHPUnit\Framework\TestCase
             $violations,
             $nbMethodsPublic,
             $lcom,
-            $nbExternals
+            $externals
         ) {
             switch ($param) {
                 case 'nbMethodsPublic':
@@ -33,7 +33,7 @@ class BlobTest extends \PHPUnit\Framework\TestCase
                 case 'lcom':
                     return $lcom;
                 case 'externals':
-                    return array_pad([], $nbExternals, '');
+                    return $externals;
                 case 'violations':
                     return $violations;
             }
@@ -47,10 +47,13 @@ class BlobTest extends \PHPUnit\Framework\TestCase
     public static function provideExamples()
     {
         return [
-            [1, 9, 3, 10],
-            [0, 9, 3, 5],
-            [0, 9, 1.4, 10],
-            [0, 3, 3, 10],
+            [1, 9, 3, range('A', 'J')],
+            [0, 9, 3, range('A', 'E')],
+            [0, 9, 1.4, range('A', 'J')],
+            [0, 3, 3, range('A', 'J')],
+            'same class used many times' => [0, 9, 3, array_fill(0, 10, 'A')],
+            'repeated classes, 7 distinct' => [0, 9, 3, array_merge(range('A', 'G'), range('A', 'G'))],
+            'repeated classes, 8 distinct' => [1, 9, 3, array_merge(range('A', 'H'), range('A', 'H'))],
         ];
     }
 }
