@@ -39,7 +39,7 @@ class Blob implements Violation
             $suspect++;
         }
 
-        if (count($metric->get('externals')) >= 8) {
+        if (count(array_unique($metric->get('externals'))) >= 8) {
             $suspect++;
         }
 
