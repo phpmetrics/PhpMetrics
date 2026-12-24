@@ -2,6 +2,7 @@
 
 namespace Hal\Report\Html;
 
+use Hal\Component\Json\JsonEncoder;
 use Hal\Application\Config\Config;
 use Hal\Component\Output\Output;
 use Hal\Metric\Consolidated;
@@ -172,17 +173,17 @@ class Reporter
         // js data
         file_put_contents(
             sprintf('%s/js/history-%d.json', $logDir, $next),
-            json_encode($today, JSON_PRETTY_PRINT)
+            JsonEncoder::encode($today)
         );
         file_put_contents(
             sprintf('%s/js/latest.json', $logDir),
-            json_encode($today, JSON_PRETTY_PRINT)
+            JsonEncoder::encode($today)
         );
 
         // json data
         file_put_contents(
             $logDir . '/classes.js',
-            'var classes = ' . json_encode($consolidated->getClasses(), JSON_PRETTY_PRINT)
+            'var classes = ' . JsonEncoder::encode($consolidated->getClasses())
         );
 
         // HTML files to generate
@@ -221,7 +222,7 @@ class Reporter
 
                 file_put_contents(
                     $outDir . '/classes.js',
-                    'var classes = ' . json_encode($consolidated->getClasses(), JSON_PRETTY_PRINT)
+                    'var classes = ' . JsonEncoder::encode($consolidated->getClasses())
                 );
             }
         }
