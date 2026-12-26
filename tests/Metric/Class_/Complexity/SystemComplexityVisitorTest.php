@@ -45,7 +45,8 @@ class SystemComplexityVisitorTest extends \PHPUnit\Framework\TestCase
     public static function provideExamples()
     {
         return [
-            [ __DIR__ . '/../../examples/systemcomplexity1.php', 'A', 0.5, 36.0, 36.5],
+            [ __DIR__ . '/../../examples/systemcomplexity1.php', 'A', 0.36, 18.0, 18.36],
+            [ __DIR__ . '/../../examples/systemcomplexity2.php', 'A', 1.0, 3.33, 4.33],
         ];
     }
 }
