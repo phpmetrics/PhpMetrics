@@ -54,7 +54,7 @@ class SystemComplexityVisitor extends NodeVisitorAbstract
                     $fanout = [];
 
                     $parentNode = $node;
-                    iterate_over_node($node, function ($node) use (&$output, &$fanout, $parentNode) {
+                    iterate_over_node($stmt, function ($node) use (&$output, &$fanout, $parentNode) {
                         switch (true) {
                             case $node instanceof Stmt\Return_:
                                 $output++;
