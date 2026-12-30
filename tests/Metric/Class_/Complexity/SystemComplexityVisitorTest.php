@@ -37,15 +37,20 @@ class SystemComplexityVisitorTest extends \PHPUnit\Framework\TestCase
         $stmts = $parser->parse($code);
         $traverser->traverse($stmts);
 
-        $this->assertSame($rdc, $metrics->get('A')->get('relativeDataComplexity'));
-        $this->assertSame($rsc, $metrics->get('A')->get('relativeStructuralComplexity'));
-        $this->assertSame($rsysc, $metrics->get('A')->get('relativeSystemComplexity'));
+        $this->assertSame($rdc, $metrics->get($class)->get('relativeDataComplexity'));
+        $this->assertSame($rsc, $metrics->get($class)->get('relativeStructuralComplexity'));
+        $this->assertSame($rsysc, $metrics->get($class)->get('relativeSystemComplexity'));
     }
 
     public static function provideExamples()
     {
         return [
-            [ __DIR__ . '/../../examples/systemcomplexity1.php', 'A', 0.5, 36.0, 36.5],
+            // foo(): fan-out 6, v = 3 params + 2 returns, DC = 5/7, SC = 36.
+            // bar(): fan-out 0, v = 0, DC = 0, SC = 0. Averages over 2 methods.
+            [ __DIR__ . '/../../examples/systemcomplexity1.php', 'A', 0.36, 18.0, 18.36],
+            // one(): fan-out 1, v = 1 return, DC = 1/2, SC = 1.
+            // two(): fan-out 1, v = 0, DC = 0, SC = 1. three(): all zero.
+            [ __DIR__ . '/../../examples/systemcomplexity2.php', 'A', 0.17, 0.67, 0.83],
         ];
     }
 }

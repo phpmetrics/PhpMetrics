@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- System complexity (Card and Agresti) is now computed per method: the visitor counted the calls and `return`s of the whole class for every method, so the fan-out was squared class-wide. Reported structural, data and system complexity values for multi-method classes will drop, in some reports substantially.
+
 ## [2.8.2] - 2023-02-??
 
 ### Fixed
