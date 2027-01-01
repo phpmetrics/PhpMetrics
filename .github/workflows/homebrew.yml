@@ -1,26 +1,7 @@
 name: Homebrew
 
-# Points the Homebrew formula at a newly promoted release.
-#
-# release.yml publishes every release as a pre-release, to be promoted by hand
-# once the artifacts have been checked. This workflow listens to the "released"
-# event, which GitHub fires when a release is published as a real release *or*
-# when an existing pre-release is promoted to one. Pre-releases never trigger it,
-# so `brew install phpmetrics` can never end up serving an rc.
-#
-# It does two things:
-#   1. rewrites Formula/phpmetrics.rb on master, so the formula stays versioned
-#      and reviewable next to the code it installs;
-#   2. mirrors that file to the PhpMetrics/homebrew-phpmetrics tap, which is what
-#      `brew tap phpmetrics/phpmetrics && brew install phpmetrics` actually reads.
-#      Homebrew only resolves formulae from repositories named homebrew-<name>,
-#      hence the separate repository.
-#
-# Step 2 needs a token allowed to write to *another* repository, which the
-# default GITHUB_TOKEN is not. Create a fine-grained PAT (or a GitHub App token)
-# with "Contents: read and write" on the tap, and store it as the
-# HOMEBREW_TAP_TOKEN secret. Until that secret exists the job still updates the
-# formula here and simply skips the mirroring, with a warning.
+# Publish the stable phar to the tap before opening a PR on protected master.
+# HOMEBREW_TAP_TOKEN needs Contents read/write on PhpMetrics/homebrew-phpmetrics.
 on:
     release:
         types: [released]
@@ -36,13 +17,12 @@ jobs:
         runs-on: ubuntu-latest
         permissions:
             contents: write
+            pull-requests: write
         env:
             TAP_REPOSITORY: PhpMetrics/homebrew-phpmetrics
         steps:
             -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
-                    # The formula is committed back to master, whatever branch
-                    # the workflow has been dispatched from.
                     ref: master
 
             -   name: Resolve version
@@ -96,24 +76,6 @@ jobs:
                 continue-on-error: true
                 run: brew style Formula/phpmetrics.rb
 
-            -   name: Commit the formula
-                if: steps.resolve.outputs.skip == 'false'
-                env:
-                    TAG: ${{ steps.resolve.outputs.tag }}
-                run: |
-                    git config user.name 'github-actions[bot]'
-                    git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-                    if git diff --quiet -- Formula/phpmetrics.rb; then
-                        echo "Formula already up to date"
-                        exit 0
-                    fi
-                    git add Formula/phpmetrics.rb
-                    git commit -m "Point the Homebrew formula at $TAG"
-                    # A release is promoted by hand, possibly long after the tag,
-                    # so master may have moved since the checkout.
-                    git pull --rebase origin master
-                    git push origin HEAD:master
-
             -   name: Mirror the formula to the tap
                 if: steps.resolve.outputs.skip == 'false'
                 env:
@@ -140,3 +102,32 @@ jobs:
                     # `push origin HEAD` rather than a bare `push`: it needs no
                     # upstream, so it still works on a freshly created tap.
                     git -C tap push origin HEAD
+
+            -   name: Propose the formula update on master
+                if: steps.resolve.outputs.skip == 'false'
+                env:
+                    TAG: ${{ steps.resolve.outputs.tag }}
+                    GH_TOKEN: ${{ github.token }}
+                run: |
+                    if git diff --quiet -- Formula/phpmetrics.rb; then
+                        echo "Formula already up to date"
+                        exit 0
+                    fi
+
+                    branch="homebrew/$TAG"
+                    existing=$(gh pr list --base master --head "$branch" --json number --jq '.[].number')
+                    if [ -n "$existing" ]; then
+                        echo "Formula update already proposed"
+                        exit 0
+                    fi
+
+                    git config user.name 'github-actions[bot]'
+                    git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                    title="build: update the Homebrew formula to $TAG"
+                    # A previous attempt may have pushed the branch but failed to open the PR.
+                    remote=$(git ls-remote --heads origin "refs/heads/$branch")
+                    if [ -z "$remote" ]; then
+                        git commit -m "$title" -- Formula/phpmetrics.rb
+                        git push origin "HEAD:refs/heads/$branch"
+                    fi
+                    gh pr create --base master --head "$branch" --title "$title" --body "Update the phar URL and SHA-256 for $TAG."
