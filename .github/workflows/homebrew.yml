@@ -1,6 +1,6 @@
 name: Homebrew
 
-# Publish the stable phar to the tap before opening a PR on protected master.
+# Publish the stable phar to the tap.
 # HOMEBREW_TAP_TOKEN needs Contents read/write on PhpMetrics/homebrew-phpmetrics.
 on:
     release:
@@ -16,14 +16,14 @@ jobs:
     formula:
         runs-on: ubuntu-latest
         permissions:
-            contents: write
-            pull-requests: write
+            contents: read
         env:
             TAP_REPOSITORY: PhpMetrics/homebrew-phpmetrics
         steps:
             -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                     ref: master
+                    persist-credentials: false
 
             -   name: Resolve version
                 id: resolve
@@ -102,32 +102,3 @@ jobs:
                     # `push origin HEAD` rather than a bare `push`: it needs no
                     # upstream, so it still works on a freshly created tap.
                     git -C tap push origin HEAD
-
-            -   name: Propose the formula update on master
-                if: steps.resolve.outputs.skip == 'false'
-                env:
-                    TAG: ${{ steps.resolve.outputs.tag }}
-                    GH_TOKEN: ${{ github.token }}
-                run: |
-                    if git diff --quiet -- Formula/phpmetrics.rb; then
-                        echo "Formula already up to date"
-                        exit 0
-                    fi
-
-                    branch="homebrew/$TAG"
-                    existing=$(gh pr list --base master --head "$branch" --json number --jq '.[].number')
-                    if [ -n "$existing" ]; then
-                        echo "Formula update already proposed"
-                        exit 0
-                    fi
-
-                    git config user.name 'github-actions[bot]'
-                    git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-                    title="build: update the Homebrew formula to $TAG"
-                    # A previous attempt may have pushed the branch but failed to open the PR.
-                    remote=$(git ls-remote --heads origin "refs/heads/$branch")
-                    if [ -z "$remote" ]; then
-                        git commit -m "$title" -- Formula/phpmetrics.rb
-                        git push origin "HEAD:refs/heads/$branch"
-                    fi
-                    gh pr create --base master --head "$branch" --title "$title" --body "Update the phar URL and SHA-256 for $TAG."

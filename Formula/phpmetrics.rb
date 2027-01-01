@@ -2,16 +2,11 @@
 
 # Homebrew formula for PhpMetrics.
 #
-# This file is the source of truth, but it is NOT what `brew install` reads:
-# Homebrew only looks inside "taps", i.e. repositories named homebrew-<something>.
-# .github/workflows/homebrew.yml publishes this formula to PhpMetrics/homebrew-phpmetrics
-# when a stable release is promoted, which is what users actually install from:
+# .github/workflows/homebrew.yml uses this file as a template for stable releases.
+# It updates url and sha256 only in the published tap, PhpMetrics/homebrew-phpmetrics.
 #
 #     brew tap phpmetrics/phpmetrics
 #     brew install phpmetrics
-#
-# The workflow opens a pull request to update url and sha256 here.
-# Do not bump them by hand; everything else can be edited freely.
 #
 # The formula ships the phar rather than the standalone binaries attached to each
 # release. Those are ad-hoc signed (CodeDirectory identifier "micro.sfx", no
