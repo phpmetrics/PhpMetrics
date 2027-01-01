@@ -79,7 +79,7 @@ jobs:
                 run: |
                     git config user.name 'github-actions[bot]'
                     git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-                    git add .github/ISSUE_TEMPLATE/Bug_report.md .github/ISSUE_TEMPLATE/Feature_request.md src/functions.php doc/installation.md artifacts/* releases/*
+                    git add .github/ISSUE_TEMPLATE/Bug_report.md .github/ISSUE_TEMPLATE/Feature_request.md src/functions.php artifacts/* releases/*
                     git commit -m "releasing $VERSION"
                     git tag "$VERSION" -m "releasing $VERSION"
                     git push origin "$VERSION"

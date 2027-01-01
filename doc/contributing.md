@@ -70,12 +70,16 @@ Every release is published as a **pre-release**, so GitHub never labels it
 them, then edit the release and untick "Set as a pre-release".
 
 Promoting triggers the `Homebrew` workflow (`.github/workflows/homebrew.yml`).
-For a stable `vX.Y.Z` tag, it points `Formula/phpmetrics.rb` on `master` at
-the new phar and mirrors the formula to the `PhpMetrics/homebrew-phpmetrics`
-tap. Tags with an `rc`, `alpha` or `beta` suffix leave the formula untouched.
-The mirroring needs the `HOMEBREW_TAP_TOKEN` secret; without it, the workflow
-only updates the formula in this repository and prints a warning. The
-`Homebrew` workflow can also be run by hand with a version, to retry.
+For a stable `vX.Y.Z` tag, it publishes the formula to the
+`PhpMetrics/homebrew-phpmetrics` tap, then opens a pull request to update
+`Formula/phpmetrics.rb` on protected `master`. Tags with an `rc`, `alpha` or
+`beta` suffix are skipped.
+
+The tap requires `HOMEBREW_TAP_TOKEN` with write access to its contents.
+Without it, the workflow warns and skips the tap update. Enable **Allow
+GitHub Actions to create and approve pull requests** in the repository's
+Actions settings for the pull request step. To retry, run `Homebrew`
+manually from `master` with the stable tag.
 
 ### When something goes wrong
 

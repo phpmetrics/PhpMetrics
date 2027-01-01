@@ -24,8 +24,7 @@ tag: check-tag
 		.github/ISSUE_TEMPLATE/Bug_report.md \
 		.github/ISSUE_TEMPLATE/Feature_request.md \
 		artifacts/debian/control \
-		artifacts/bintray.json \
-		doc/installation.md
+		artifacts/bintray.json
 	@# getVersion() is displayed to the user and returns the version without
 	@# the "v" prefix, so it needs its own substitution.
 	sed -i -r "s/return '[0-9]+\.[0-9]+\.[0-9]+';/return '$(patsubst v%,%,$(TAG))';/" src/functions.php
@@ -38,7 +37,7 @@ tag: check-tag
 # `tag` runs before `build`: getVersion() and the Debian changelog are baked
 # into the phar and the .deb, so they must be bumped first.
 new_git_version: tag build
-	git add .github/ISSUE_TEMPLATE/Bug_report.md .github/ISSUE_TEMPLATE/Feature_request.md src/functions.php doc/installation.md artifacts/* releases/*
+	git add .github/ISSUE_TEMPLATE/Bug_report.md .github/ISSUE_TEMPLATE/Feature_request.md src/functions.php artifacts/* releases/*
 	git commit -m "releasing `semver tag`"
 	git tag $(TAG) -m "releasing $(TAG)"
 	git push origin $(TAG)

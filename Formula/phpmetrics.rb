@@ -1,15 +1,12 @@
+# frozen_string_literal: true
+
 # Homebrew formula for PhpMetrics.
 #
-# This file is the source of truth, but it is NOT what `brew install` reads:
-# Homebrew only looks inside "taps", i.e. repositories named homebrew-<something>.
-# .github/workflows/homebrew.yml mirrors this file to PhpMetrics/homebrew-phpmetrics
-# every time a release is promoted, which is what users actually install from:
+# .github/workflows/homebrew.yml uses this file as a template for stable releases.
+# It updates url and sha256 only in the published tap, PhpMetrics/homebrew-phpmetrics.
 #
 #     brew tap phpmetrics/phpmetrics
 #     brew install phpmetrics
-#
-# The url and sha256 lines below are rewritten by that same workflow.
-# Do not bump them by hand; everything else can be edited freely.
 #
 # The formula ships the phar rather than the standalone binaries attached to each
 # release. Those are ad-hoc signed (CodeDirectory identifier "micro.sfx", no
@@ -23,8 +20,8 @@ class Phpmetrics < Formula
   desc "Static analyzer for PHP: coupling, cyclomatic complexity, maintainability index"
   homepage "https://phpmetrics.github.io/"
   # Homebrew reads the version off the tag in the url, dropping the "v" prefix.
-  url "https://github.com/PhpMetrics/PhpMetrics/releases/download/v2.9.0/phpmetrics.phar"
-  sha256 "52c1f14aa0b94695eb34cd1d0049ce7f6a7f89d7d3c3d46bfa45526d3412698a"
+  url "https://github.com/PhpMetrics/PhpMetrics/releases/download/v2.12.0/phpmetrics.phar"
+  sha256 "b75fa7c8e65808214ab77ed5f52aa5d15f0687f425f00ddd1bf61128b89823c7"
   license "MIT"
 
   livecheck do
